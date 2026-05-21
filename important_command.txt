@@ -1,0 +1,7 @@
+./downward/fast-downward.py dungeon-domain.pddl prob-1.pddl --search "astar(lmcut())" > fast_downward_output.txt
+
+./downward/fast-downward.py dungeon-domain.pddl prob-1.pddl --search "astar(blind())" > astar_blind_output.txt
+
+./downward/fast-downward.py dungeon-domain.pddl prob-1.pddl --search "astar(hmax())" > astar_hmax_output.txt
+
+./downward/fast-downward.py dungeon-domain.pddl prob-1.pddl --search "ehc(ff())" > ehc_ff_output.txt
