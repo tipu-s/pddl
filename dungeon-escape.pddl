@@ -13,28 +13,44 @@
         (empty-handed)
    )
 
-   ;; 1. MOVE ACTION
-   ;; The hero can move to an adjacent room if it hasn't been destroyed yet.
-   ;; CRITICAL CONSTRAINT: The hero CANNOT move out of a room if it contains a trap that hasn't been disarmed.
-   ;; CRITICAL EFFECT: The room the hero just left is permanently destroyed.
-   (:action move
+   ;;1-A MOVE SAFE ACTION
+   ;; For moving into rooms that DO NOT contain monsters.
+   (:action move-safe
        :parameters (?from ?to)
        :precondition (and (room ?from) 
                           (room ?to) 
                           (hero-at ?from)
                           (connected ?from ?to)
                           (not (is-destroyed ?to))
-                          (not (has-trap ?from))  ; Safe movement check (must disarm trap first)
+                          (not (has-trap ?from))     ; Cannot leave an active trap
+                          (not (has-monster ?to))    ; Target room must be clear of monsters
                      )
        :effect (and (hero-at ?to)
-                    (is-destroyed ?from)       ; The room left is now destroyed
+                    (is-destroyed ?from)       
+                    (not (hero-at ?from))
+               )
+   )
+
+   ;;1-B MOVE INTO MONSTER ACTION
+   ;; Specifically for entering rooms that DO contain monsters. Requires a sword.
+   (:action move-into-monster
+       :parameters (?from ?to)
+       :precondition (and (room ?from) 
+                          (room ?to) 
+                          (hero-at ?from)
+                          (connected ?from ?to)
+                          (not (is-destroyed ?to))
+                          (not (has-trap ?from))     ; Cannot leave an active trap
+                          (has-monster ?to)          ; Target room DOES have a monster
+                          (holding-sword)            ; CRITICAL: Hero must have a weapon!
+                     )
+       :effect (and (hero-at ?to)
+                    (is-destroyed ?from)       
                     (not (hero-at ?from))
                )
    )
 
    ;; 2. PICKUP-SWORD ACTION
-   ;; Modeled directly after the 'pick' action from Gripper.
-   ;; The hero can pick up a sword if present in the current room and they are empty-handed.
    (:action pickup-sword
        :parameters (?r)
        :precondition (and (room ?r)
@@ -43,21 +59,19 @@
                           (empty-handed)
                      )
        :effect (and (holding-sword)
-                    (not (empty-handed))
+                    (not (empty-handed))       
                     (not (has-sword ?r))
-                    (is-empty ?r)             ; The room is now empty
+                    (is-empty ?r)             
                )
    )
 
    ;; 3. DISARM-TRAP ACTION
-   ;; If there is a trap in the current room and the hero is empty-handed, they can disarm it.
-   ;; Disarming changes the room status to empty, making it safe to move out of later.
    (:action disarm-trap
        :parameters (?r)
        :precondition (and (room ?r)
                           (hero-at ?r)
                           (has-trap ?r)
-                          (empty-handed)
+                          (empty-handed)        
                      )
        :effect (and (not (has-trap ?r))
                     (is-empty ?r)
@@ -65,17 +79,15 @@
    )
 
    ;; 4. DESTROY-SWORD ACTION
-   ;; The hero voluntarily destroys the sword they are holding to become empty-handed again.
-   ;; CRITICAL CONSTRAINT: Cannot be safely done in a room with a monster or an active trap.
    (:action destroy-sword
        :parameters (?r)
        :precondition (and (room ?r)
                           (hero-at ?r)
                           (holding-sword)
-                          (not (has-monster ?r))  ; Safe check: monster will kill hero if sword is destroyed
-                          (not (has-trap ?r))     ; Safe check: trap will trigger if this action is performed
+                          (not (has-monster ?r))  
+                          (not (has-trap ?r))     
                      )
-       :effect (and (empty-handed)
+       :effect (and (empty-handed)              
                     (not (holding-sword))
                )
    )

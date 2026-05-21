@@ -25,18 +25,14 @@
 
         ;; Lower Row (l1 = Rightmost, l3 = Leftmost)
         (has-monster l1)   ; M
-        (is-empty l2)      ; Empty Box (The perfect pivot room!)
-        (is-empty l3)      ; Empty Box
-
-        ;; ==========================================
-        ;; CORRIDOR CONNECTIONS (Undirected Graph)
-        ;; ==========================================
+        (is-empty l2)      ; Empty
+        (is-empty l3)      ; Empty
         
         ;; 1. Connections from Initial Room (room_I)
         (connected room_I u1)      (connected u1 room_I)
         (connected room_I l1)      (connected l1 room_I)
 
-        ;; side by side room connection
+        ;; 2. side by side room connection
         (connected u1 u2)          (connected u2 u1)
         (connected u2 u3)          (connected u3 u2)
         (connected l1 l2)          (connected l2 l1)
