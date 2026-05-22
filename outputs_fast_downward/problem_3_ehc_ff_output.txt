@@ -1,0 +1,142 @@
+INFO     planner time limit: None
+INFO     planner memory limit: None
+
+INFO     Running translator.
+INFO     translator stdin: None
+INFO     translator time limit: None
+INFO     translator memory limit: None
+INFO     translator command line string: /opt/anaconda3/bin/python3 -m translate dungeon-escape.pddl dungeon-problem-3.pddl --sas-file output.sas
+Parsing...
+Parsing: [0.000s CPU, 0.001s wall-clock]
+Normalizing task... [0.000s CPU, 0.000s wall-clock]
+Instantiating...
+Generating Datalog program... [0.000s CPU, 0.000s wall-clock]
+Normalizing Datalog program...
+Normalizing Datalog program: [0.000s CPU, 0.001s wall-clock]
+Preparing model... [0.000s CPU, 0.000s wall-clock]
+Generated 32 rules.
+Computing model... [0.000s CPU, 0.003s wall-clock]
+311 relevant atoms
+362 auxiliary atoms
+673 final queue length
+829 total queue pushes
+Completing instantiation... [0.000s CPU, 0.002s wall-clock]
+Instantiating: [0.000s CPU, 0.006s wall-clock]
+Computing fact groups...
+Finding invariants...
+12 initial candidates
+Finding invariants: [0.000s CPU, 0.001s wall-clock]
+Checking invariant weight... [0.000s CPU, 0.000s wall-clock]
+Instantiating groups... [0.000s CPU, 0.000s wall-clock]
+Collecting mutex groups... [0.000s CPU, 0.000s wall-clock]
+Choosing groups...
+23 uncovered facts
+Choosing groups: [0.000s CPU, 0.000s wall-clock]
+Building translation key... [0.000s CPU, 0.000s wall-clock]
+Computing fact groups: [0.000s CPU, 0.001s wall-clock]
+Building STRIPS to SAS dictionary... [0.000s CPU, 0.000s wall-clock]
+Building dictionary for full mutex groups... [0.000s CPU, 0.000s wall-clock]
+Building mutex information...
+Building mutex information: [0.000s CPU, 0.000s wall-clock]
+Translating task...
+Processing axioms...
+Simplifying axioms... [0.000s CPU, 0.000s wall-clock]
+Translator axioms removed by simplifying: 0
+Processing axioms: [0.000s CPU, 0.000s wall-clock]
+Translating task: [0.010s CPU, 0.001s wall-clock]
+0 effect conditions simplified
+0 implied preconditions added
+Detecting unreachable propositions...
+25 operators removed
+0 axioms removed
+18 propositions removed
+Detecting unreachable propositions: [0.000s CPU, 0.001s wall-clock]
+Reordering and filtering variables...
+32 of 32 variables necessary.
+0 of 12 mutex groups necessary.
+85 of 85 operators necessary.
+0 of 0 axiom rules necessary.
+Reordering and filtering variables: [0.000s CPU, 0.000s wall-clock]
+Translator variables: 32
+Translator derived variables: 0
+Translator facts: 82
+Translator goal facts: 1
+Translator mutex groups: 0
+Translator total mutex groups size: 0
+Translator operators: 85
+Translator axioms: 0
+Translator task size: 580
+warning: could not determine peak memory
+Writing output... [0.000s CPU, 0.001s wall-clock]
+Done! [0.010s CPU, 0.011s wall-clock]
+translate exit code: 0
+
+INFO     Running search (release).
+INFO     search stdin: output.sas
+INFO     search time limit: None
+INFO     search memory limit: None
+INFO     search command line string: /Users/nazmunnahar/Desktop/ai-planning-pddl/downward/builds/release/bin/downward --search 'ehc(ff())' --internal-plan-file sas_plan < output.sas
+[t=0.000180s, 435303664 KB] Search code revision: b9fba250f
+[t=0.000194s, 435303664 KB] reading input...
+[t=0.000661s, 435303664 KB] done reading input!
+[t=0.001290s, 435307760 KB] Simplifying 151 unary operators... done! [151 unary operators]
+[t=0.001363s, 435307760 KB] time to simplify: 0.000076s
+[t=0.001379s, 435307760 KB] Initializing additive heuristic...
+[t=0.001383s, 435307760 KB] Initializing FF heuristic...
+[t=0.001392s, 435307760 KB] Building successor generator... done!
+[t=0.001433s, 435307760 KB] peak memory difference for successor generator creation: 0 KB
+[t=0.001437s, 435307760 KB] time for successor generation creation: 0.000032s
+[t=0.001444s, 435307760 KB] Variables: 32
+[t=0.001448s, 435307760 KB] FactPairs: 82
+[t=0.001451s, 435307760 KB] Bytes per state: 8
+[t=0.001462s, 435307760 KB] Conducting enforced hill-climbing search, (real) bound = 2147483647
+[t=0.001477s, 435307760 KB] Initial heuristic value for ff: 12
+[t=0.001484s, 435307760 KB] New best heuristic value for ff: 12
+[t=0.001496s, 435307760 KB] New best heuristic value for ff: 11
+[t=0.001529s, 435307760 KB] New best heuristic value for ff: 10
+[t=0.001537s, 435307760 KB] New best heuristic value for ff: 9
+[t=0.001546s, 435307760 KB] New best heuristic value for ff: 6
+[t=0.001563s, 435307760 KB] New best heuristic value for ff: 5
+[t=0.001598s, 435307760 KB] New best heuristic value for ff: 4
+[t=0.001606s, 435307760 KB] New best heuristic value for ff: 3
+[t=0.001616s, 435307760 KB] New best heuristic value for ff: 2
+[t=0.001621s, 435307760 KB] New best heuristic value for ff: 1
+[t=0.001626s, 435307760 KB] New best heuristic value for ff: 0
+[t=0.001630s, 435307760 KB] Solution found!
+[t=0.001634s, 435307760 KB] Actual search time: 0.000152s
+move-safe l_1_start l_m_1 (1)
+move-safe l_m_1 u_m_1 (1)
+disarm-trap u_m_1 (1)
+move-safe u_m_1 u_1 (1)
+pickup-sword u_1 (1)
+move-into-monster u_1 u_2 (1)
+move-into-monster u_2 u_3 (1)
+move-safe u_3 u_m_3 (1)
+move-into-monster u_m_3 u_m_4 (1)
+move-into-monster u_m_4 l_m_4 (1)
+move-safe l_m_4 l_m_5 (1)
+destroy-sword l_m_5 (1)
+move-safe l_m_5 u_m_5 (1)
+disarm-trap u_m_5 (1)
+move-safe u_m_5 u_5_goal (1)
+[t=0.001638s, 435307760 KB] Plan length: 15 step(s).
+[t=0.001638s, 435307760 KB] Plan cost: 15
+[t=0.001638s, 435307760 KB] Expanded 19 state(s).
+[t=0.001638s, 435307760 KB] Reopened 0 state(s).
+[t=0.001638s, 435307760 KB] Evaluated 30 state(s).
+[t=0.001638s, 435307760 KB] Evaluations: 30
+[t=0.001638s, 435307760 KB] Generated 29 state(s).
+[t=0.001638s, 435307760 KB] Dead ends: 10 state(s).
+[t=0.001638s, 435307760 KB] EHC phases: 10
+[t=0.001638s, 435307760 KB] Average expansions per EHC phase: 1.900000
+[t=0.001638s, 435307760 KB] EHC phases of depth 1: 8 - Avg. Expansions: 1.125000
+[t=0.001638s, 435307760 KB] EHC phases of depth 3: 1 - Avg. Expansions: 3.000000
+[t=0.001638s, 435307760 KB] EHC phases of depth 4: 1 - Avg. Expansions: 7.000000
+[t=0.001638s, 435307760 KB] Search time: 0.000176s
+[t=0.001638s, 435307760 KB] Total time: 0.001638s
+Solution found.
+Peak memory: 435307760 KB
+Remove intermediate file output.sas
+search exit code: 0
+
+INFO     Planner time: 0.07s

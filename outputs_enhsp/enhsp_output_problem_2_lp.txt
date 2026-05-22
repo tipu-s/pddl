@@ -1,0 +1,22 @@
+==================================================
+Running ENHSP Engine Configuration:
+ -> Search Algorithm: ASTAR
+ -> Heuristic Option: LP
+==================================================
+
+Plan found:
+move-safe(room_i, u1)
+pickup-sword(u1)
+destroy-sword(u1)
+move-safe(u1, l2)
+disarm-trap(l2)
+move-safe(l2, l3)
+move-safe(l3, u4)
+disarm-trap(u4)
+move-safe(u4, u5)
+disarm-trap(u5)
+move-safe(u5, room_g)
+----------------------------------------
+Total steps taken for the solution: 11
+Planning time: 0.3881 seconds
+==================================================

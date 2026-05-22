@@ -1,0 +1,20 @@
+==================================================
+Running ENHSP Engine Configuration:
+ -> Search Algorithm: GBFS
+ -> Heuristic Option: RB
+==================================================
+
+Plan found:
+move-safe(room_i, u1)
+pickup-sword(u1)
+move-into-monster(u1, u2)
+move-safe(u2, l2)
+destroy-sword(l2)
+move-safe(l2, l3)
+move-safe(l3, u3)
+disarm-trap(u3)
+move-safe(u3, room_g)
+----------------------------------------
+Total steps taken for the solution: 9
+Planning time: 0.3722 seconds
+==================================================

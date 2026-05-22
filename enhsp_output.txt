@@ -1,0 +1,30 @@
+==================================================
+Running ENHSP Engine Configuration:
+ -> Search Algorithm: ASTAR
+ -> Heuristic Option: HMUR
+==================================================
+
+Plan found:
+move-safe(l_1_start, l_m_1)
+move-safe(l_m_1, u_m_1)
+disarm-trap(u_m_1)
+move-safe(u_m_1, u_m_2)
+disarm-trap(u_m_2)
+move-safe(u_m_2, u_m_3)
+pickup-sword(u_m_3)
+destroy-sword(u_m_3)
+move-safe(u_m_3, l_m_3)
+disarm-trap(l_m_3)
+move-safe(l_m_3, l_3)
+pickup-sword(l_3)
+move-into-monster(l_3, l_4)
+move-into-monster(l_4, l_m_4)
+move-safe(l_m_4, l_m_5)
+destroy-sword(l_m_5)
+move-safe(l_m_5, u_m_5)
+disarm-trap(u_m_5)
+move-safe(u_m_5, u_5_goal)
+----------------------------------------
+Total steps taken for the solution: 19
+Planning time: 0.5275 seconds
+==================================================

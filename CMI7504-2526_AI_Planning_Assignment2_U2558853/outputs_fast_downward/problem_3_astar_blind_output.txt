@@ -1,0 +1,148 @@
+INFO     planner time limit: None
+INFO     planner memory limit: None
+
+INFO     Running translator.
+INFO     translator stdin: None
+INFO     translator time limit: None
+INFO     translator memory limit: None
+INFO     translator command line string: /opt/anaconda3/bin/python3 -m translate dungeon-escape.pddl dungeon-problem-3.pddl --sas-file output.sas
+Parsing...
+Parsing: [0.000s CPU, 0.001s wall-clock]
+Normalizing task... [0.000s CPU, 0.000s wall-clock]
+Instantiating...
+Generating Datalog program... [0.000s CPU, 0.000s wall-clock]
+Normalizing Datalog program...
+Normalizing Datalog program: [0.000s CPU, 0.001s wall-clock]
+Preparing model... [0.000s CPU, 0.000s wall-clock]
+Generated 32 rules.
+Computing model... [0.000s CPU, 0.001s wall-clock]
+311 relevant atoms
+362 auxiliary atoms
+673 final queue length
+829 total queue pushes
+Completing instantiation... [0.000s CPU, 0.001s wall-clock]
+Instantiating: [0.000s CPU, 0.004s wall-clock]
+Computing fact groups...
+Finding invariants...
+12 initial candidates
+Finding invariants: [0.000s CPU, 0.001s wall-clock]
+Checking invariant weight... [0.000s CPU, 0.000s wall-clock]
+Instantiating groups... [0.000s CPU, 0.000s wall-clock]
+Collecting mutex groups... [0.000s CPU, 0.000s wall-clock]
+Choosing groups...
+23 uncovered facts
+Choosing groups: [0.000s CPU, 0.000s wall-clock]
+Building translation key... [0.000s CPU, 0.000s wall-clock]
+Computing fact groups: [0.000s CPU, 0.001s wall-clock]
+Building STRIPS to SAS dictionary... [0.000s CPU, 0.000s wall-clock]
+Building dictionary for full mutex groups... [0.000s CPU, 0.000s wall-clock]
+Building mutex information...
+Building mutex information: [0.000s CPU, 0.000s wall-clock]
+Translating task...
+Processing axioms...
+Simplifying axioms... [0.000s CPU, 0.000s wall-clock]
+Translator axioms removed by simplifying: 0
+Processing axioms: [0.000s CPU, 0.000s wall-clock]
+Translating task: [0.000s CPU, 0.001s wall-clock]
+0 effect conditions simplified
+0 implied preconditions added
+Detecting unreachable propositions...
+25 operators removed
+0 axioms removed
+18 propositions removed
+Detecting unreachable propositions: [0.000s CPU, 0.001s wall-clock]
+Reordering and filtering variables...
+32 of 32 variables necessary.
+0 of 12 mutex groups necessary.
+85 of 85 operators necessary.
+0 of 0 axiom rules necessary.
+Reordering and filtering variables: [0.000s CPU, 0.000s wall-clock]
+Translator variables: 32
+Translator derived variables: 0
+Translator facts: 82
+Translator goal facts: 1
+Translator mutex groups: 0
+Translator total mutex groups size: 0
+Translator operators: 85
+Translator axioms: 0
+Translator task size: 580
+warning: could not determine peak memory
+Writing output... [0.010s CPU, 0.000s wall-clock]
+Done! [0.010s CPU, 0.009s wall-clock]
+translate exit code: 0
+
+INFO     Running search (release).
+INFO     search stdin: output.sas
+INFO     search time limit: None
+INFO     search memory limit: None
+INFO     search command line string: /Users/nazmunnahar/Desktop/ai-planning-pddl/downward/builds/release/bin/downward --search 'astar(blind())' --internal-plan-file sas_plan < output.sas
+[t=0.000207s, 435302896 KB] Search code revision: b9fba250f
+[t=0.000226s, 435302896 KB] reading input...
+[t=0.000723s, 435302896 KB] done reading input!
+[t=0.001347s, 435306992 KB] Initializing blind search heuristic...
+[t=0.001364s, 435306992 KB] Building successor generator... done!
+[t=0.001415s, 435306992 KB] peak memory difference for successor generator creation: 0 KB
+[t=0.001420s, 435306992 KB] time for successor generation creation: 0.000039s
+[t=0.001425s, 435306992 KB] Variables: 32
+[t=0.001429s, 435306992 KB] FactPairs: 82
+[t=0.001433s, 435306992 KB] Bytes per state: 8
+[t=0.001440s, 435306992 KB] Conducting best first search with reopening closed nodes, (real) bound = 2147483647
+[t=0.001450s, 435306992 KB] New best heuristic value for blind: 1
+[t=0.001456s, 435306992 KB] g=0, 1 evaluated, 0 expanded
+[t=0.001463s, 435306992 KB] f = 1, 1 evaluated, 0 expanded
+[t=0.001470s, 435306992 KB] Initial heuristic value for blind: 1
+[t=0.001476s, 435306992 KB] pruning method: none
+[t=0.001486s, 435306992 KB] f = 2, 2 evaluated, 1 expanded
+[t=0.001525s, 435306992 KB] f = 3, 3 evaluated, 2 expanded
+[t=0.001534s, 435306992 KB] f = 4, 4 evaluated, 3 expanded
+[t=0.001542s, 435306992 KB] f = 5, 6 evaluated, 4 expanded
+[t=0.001552s, 435306992 KB] f = 6, 8 evaluated, 6 expanded
+[t=0.001562s, 435306992 KB] f = 7, 11 evaluated, 8 expanded
+[t=0.001574s, 435306992 KB] f = 8, 15 evaluated, 11 expanded
+[t=0.001591s, 435306992 KB] f = 9, 22 evaluated, 15 expanded
+[t=0.001611s, 435306992 KB] f = 10, 33 evaluated, 22 expanded
+[t=0.001631s, 435306992 KB] f = 11, 45 evaluated, 33 expanded
+[t=0.001655s, 435306992 KB] f = 12, 64 evaluated, 45 expanded
+[t=0.001687s, 435306992 KB] f = 13, 86 evaluated, 64 expanded
+[t=0.001720s, 435306992 KB] f = 14, 112 evaluated, 86 expanded
+[t=0.001752s, 435306992 KB] New best heuristic value for blind: 0
+[t=0.001757s, 435306992 KB] g=14, 132 evaluated, 104 expanded
+[t=0.001761s, 435306992 KB] Solution found!
+[t=0.001766s, 435306992 KB] Actual search time: 0.000288s
+move-safe l_1_start l_m_1 (1)
+move-safe l_m_1 u_m_1 (1)
+disarm-trap u_m_1 (1)
+move-safe u_m_1 u_m_2 (1)
+disarm-trap u_m_2 (1)
+move-safe u_m_2 u_m_3 (1)
+pickup-sword u_m_3 (1)
+move-into-monster u_m_3 u_m_4 (1)
+move-into-monster u_m_4 l_m_4 (1)
+move-safe l_m_4 l_m_5 (1)
+destroy-sword l_m_5 (1)
+move-safe l_m_5 u_m_5 (1)
+disarm-trap u_m_5 (1)
+move-safe u_m_5 u_5_goal (1)
+[t=0.001770s, 435306992 KB] Plan length: 14 step(s).
+[t=0.001770s, 435306992 KB] Plan cost: 14
+[t=0.001770s, 435306992 KB] Expanded 105 state(s).
+[t=0.001770s, 435306992 KB] Reopened 0 state(s).
+[t=0.001770s, 435306992 KB] Evaluated 132 state(s).
+[t=0.001770s, 435306992 KB] Evaluations: 132
+[t=0.001770s, 435306992 KB] Generated 131 state(s).
+[t=0.001770s, 435306992 KB] Dead ends: 0 state(s).
+[t=0.001770s, 435306992 KB] Expanded until last jump: 86 state(s).
+[t=0.001770s, 435306992 KB] Reopened until last jump: 0 state(s).
+[t=0.001770s, 435306992 KB] Evaluated until last jump: 112 state(s).
+[t=0.001770s, 435306992 KB] Generated until last jump: 111 state(s).
+[t=0.001770s, 435306992 KB] Number of registered states: 132
+[t=0.001770s, 435306992 KB] Int hash set load factor: 132/256 = 0.515625
+[t=0.001770s, 435306992 KB] Int hash set resizes: 8
+[t=0.001770s, 435306992 KB] Search time: 0.000330s
+[t=0.001770s, 435306992 KB] Total time: 0.001770s
+Solution found.
+Peak memory: 435306992 KB
+Remove intermediate file output.sas
+search exit code: 0
+
+INFO     Planner time: 0.06s

@@ -1,7 +1,95 @@
-./downward/fast-downward.py dungeon-domain.pddl prob-1.pddl --search "astar(lmcut())" > fast_downward_output.txt
+./downward/fast-downward.py dungeon-escape.pddl dungeon-problem-1.pddl --search "astar(lmcut())" > problem_1_landmark_cut_output.txt
 
-./downward/fast-downward.py dungeon-domain.pddl prob-1.pddl --search "astar(blind())" > astar_blind_output.txt
 
-./downward/fast-downward.py dungeon-domain.pddl prob-1.pddl --search "astar(hmax())" > astar_hmax_output.txt
+./downward/fast-downward.py dungeon-escape.pddl dungeon-problem-1.pddl --search "astar(blind())" > problem_1_astar_blind_output.txt
 
-./downward/fast-downward.py dungeon-domain.pddl prob-1.pddl --search "ehc(ff())" > ehc_ff_output.txt
+
+./downward/fast-downward.py dungeon-escape.pddl dungeon-problem-1.pddl --search "astar(hmax())" > problem_1_astar_hmax_output.txt
+
+
+./downward/fast-downward.py dungeon-escape.pddl dungeon-problem-1.pddl --search "ehc(ff())" > problem_1_ehc_ff_output.txt
+
+
+
+
+./downward/fast-downward.py dungeon-escape.pddl dungeon-problem-2.pddl --search "astar(lmcut())" > problem_2_landmark_cut_output.txt
+
+
+./downward/fast-downward.py dungeon-escape.pddl dungeon-problem-2.pddl --search "astar(blind())" > problem_2_astar_blind_output.txt
+
+
+./downward/fast-downward.py dungeon-escape.pddl dungeon-problem-2.pddl --search "astar(hmax())" > problem_2_astar_hmax_output.txt
+
+
+./downward/fast-downward.py dungeon-escape.pddl dungeon-problem-2.pddl --search "ehc(ff())" > problem_2_ehc_ff_output.txt
+
+
+
+
+
+
+./downward/fast-downward.py dungeon-escape.pddl dungeon-problem-3.pddl --search "astar(lmcut())" > problem_3_landmark_cut_output.txt
+
+
+./downward/fast-downward.py dungeon-escape.pddl dungeon-problem-3.pddl --search "astar(blind())" > problem_3_astar_blind_output.txt
+
+
+./downward/fast-downward.py dungeon-escape.pddl dungeon-problem-3.pddl --search "astar(hmax())" > problem_3_astar_hmax_output.txt
+
+
+./downward/fast-downward.py dungeon-escape.pddl dungeon-problem-3.pddl --search "ehc(ff())" > problem_3_ehc_ff_output.txt
+
+
+
+Sample a valid command for fast downward:
+./downward/fast-downward.py dungeon-escape.pddl dungeon-problem-1.pddl --search "astar(lmcut())" > problem_1_landmark_cut_output.txt
+
+
+Combination of X, Y, Z different value total 12 output will generate
+./downward/fast-downward.py dungeon-escape.pddl dungeon-problem-<X>.pddl --search "<Y>" > problem_<X>_<Z>_output.txt
+
+X = [1, 2, 3]
+Y = ["astar(lmcut())", "astar(hmax())", "astar(hmax())", "ehc(ff())"]
+Z = [landmark_cut, astar_blind, astar_hmax, ehc_ff]
+
+Sample a valid command enhsp:
+python run_enhsp.py > enhsp_output_problem_1_hmur.txt
+
+Combination of X, Y different value total 9 output will generate
+python run_enhsp.py > enhsp_output_problem_<X>_<Y>.txt
+X = [1, 2, 3]
+Y = [hmur, rb, lp]
+
+
+
+
+
+# Using Interval-Based Relaxation (hmur)
+python run_enhsp.py > enhsp_output_problem_1_hmur.txt
+
+# Using Red-Black Numeric Relaxation (rb)
+python run_enhsp.py > enhsp_output_problem_1_rb.txt
+
+# Using Linear Programming Relaxations (lp)
+python run_enhsp.py > enhsp_output_problem_1_lp.txt
+
+
+# Using Interval-Based Relaxation (hmur)
+python run_enhsp.py > enhsp_output_problem_2_hmur.txt
+
+# Using Red-Black Numeric Relaxation (rb)
+python run_enhsp.py > enhsp_output_problem_2_rb.txt
+
+# Using Linear Programming Relaxations (lp)
+python run_enhsp.py > enhsp_output_problem_2_lp.txt
+
+
+# Using Interval-Based Relaxation (hmur)
+python run_enhsp.py > enhsp_output_problem_3_hmur.txt
+
+# Using Red-Black Numeric Relaxation (rb)
+python run_enhsp.py > enhsp_output_problem_3_rb.txt
+
+# Using Linear Programming Relaxations (lp)
+python run_enhsp.py > enhsp_output_problem_3_lp.txt
+
